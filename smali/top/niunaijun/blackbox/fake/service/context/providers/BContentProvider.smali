@@ -1,0 +1,9 @@
+###### Class top.niunaijun.blackbox.fake.service.context.providers.BContentProvider (top.niunaijun.blackbox.fake.service.context.providers.BContentProvider)
+.class public interface abstract Ltop/niunaijun/blackbox/fake/service/context/providers/BContentProvider;
+.super Ljava/lang/Object;
+.source "BContentProvider.java"
+
+
+# virtual methods
+.method public abstract wrapper(Landroid/os/IInterface;Ljava/lang/String;)Landroid/os/IInterface;
+.end method

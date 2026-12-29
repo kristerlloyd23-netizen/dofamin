@@ -1,0 +1,10 @@
+###### Class black.android.content.IClipboard (black.android.content.IClipboard)
+.class public interface abstract Lblack/android/content/IClipboard;
+.super Ljava/lang/Object;
+.source "IClipboard.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.content.IClipboard"
+.end annotation

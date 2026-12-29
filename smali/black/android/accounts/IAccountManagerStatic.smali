@@ -1,0 +1,10 @@
+###### Class black.android.accounts.IAccountManagerStatic (black.android.accounts.IAccountManagerStatic)
+.class public interface abstract Lblack/android/accounts/IAccountManagerStatic;
+.super Ljava/lang/Object;
+.source "IAccountManagerStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.accounts.IAccountManager"
+.end annotation

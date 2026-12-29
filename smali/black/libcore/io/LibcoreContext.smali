@@ -1,0 +1,10 @@
+###### Class black.libcore.io.LibcoreContext (black.libcore.io.LibcoreContext)
+.class public interface abstract Lblack/libcore/io/LibcoreContext;
+.super Ljava/lang/Object;
+.source "LibcoreContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "libcore.io.Libcore"
+.end annotation

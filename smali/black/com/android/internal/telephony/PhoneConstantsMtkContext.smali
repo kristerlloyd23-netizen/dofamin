@@ -1,0 +1,10 @@
+###### Class black.com.android.internal.telephony.PhoneConstantsMtkContext (black.com.android.internal.telephony.PhoneConstantsMtkContext)
+.class public interface abstract Lblack/com/android/internal/telephony/PhoneConstantsMtkContext;
+.super Ljava/lang/Object;
+.source "PhoneConstantsMtkContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "com.android.internal.telephony.PhoneConstants"
+.end annotation

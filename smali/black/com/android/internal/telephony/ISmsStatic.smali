@@ -1,0 +1,10 @@
+###### Class black.com.android.internal.telephony.ISmsStatic (black.com.android.internal.telephony.ISmsStatic)
+.class public interface abstract Lblack/com/android/internal/telephony/ISmsStatic;
+.super Ljava/lang/Object;
+.source "ISmsStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "com.android.internal.telephony.ISms"
+.end annotation

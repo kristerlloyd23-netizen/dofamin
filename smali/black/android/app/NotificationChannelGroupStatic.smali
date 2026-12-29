@@ -1,0 +1,10 @@
+###### Class black.android.app.NotificationChannelGroupStatic (black.android.app.NotificationChannelGroupStatic)
+.class public interface abstract Lblack/android/app/NotificationChannelGroupStatic;
+.super Ljava/lang/Object;
+.source "NotificationChannelGroupStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.app.NotificationChannelGroup"
+.end annotation

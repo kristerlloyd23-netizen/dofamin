@@ -1,0 +1,10 @@
+###### Class black.com.android.internal.telephony.ISmsContext (black.com.android.internal.telephony.ISmsContext)
+.class public interface abstract Lblack/com/android/internal/telephony/ISmsContext;
+.super Ljava/lang/Object;
+.source "ISmsContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "com.android.internal.telephony.ISms"
+.end annotation

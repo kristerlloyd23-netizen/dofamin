@@ -1,0 +1,10 @@
+###### Class black.android.providers.SettingsGlobalContext (black.android.providers.SettingsGlobalContext)
+.class public interface abstract Lblack/android/providers/SettingsGlobalContext;
+.super Ljava/lang/Object;
+.source "SettingsGlobalContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.provider.Settings$Global"
+.end annotation

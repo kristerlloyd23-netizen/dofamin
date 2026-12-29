@@ -1,0 +1,10 @@
+###### Class black.android.content.pm.ApplicationInfoNStatic (black.android.content.pm.ApplicationInfoNStatic)
+.class public interface abstract Lblack/android/content/pm/ApplicationInfoNStatic;
+.super Ljava/lang/Object;
+.source "ApplicationInfoNStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.content.pm.ApplicationInfo"
+.end annotation

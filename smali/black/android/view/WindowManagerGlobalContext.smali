@@ -1,0 +1,10 @@
+###### Class black.android.view.WindowManagerGlobalContext (black.android.view.WindowManagerGlobalContext)
+.class public interface abstract Lblack/android/view/WindowManagerGlobalContext;
+.super Ljava/lang/Object;
+.source "WindowManagerGlobalContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.view.WindowManagerGlobal"
+.end annotation

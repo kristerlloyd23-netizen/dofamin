@@ -1,0 +1,104 @@
+package top.niunaijun.blackbox.core;
+
+import android.content.pm.PackageManager;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import top.niunaijun.blackbox.BlackBoxCore;
+import top.niunaijun.blackbox.entity.pm.InstallResult;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class GmsCore {
+    public static final String GMS_PKG = "com.google.android.gms";
+    private static final HashSet<String> GOOGLE_APP = new HashSet<>();
+    private static final HashSet<String> GOOGLE_SERVICE = new HashSet<>();
+    public static final String GSF_PKG = "com.google.android.gsf";
+    private static final String TAG = "GmsCore";
+    public static final String VENDING_PKG = "com.android.vending";
+
+    static {
+        GOOGLE_APP.add(VENDING_PKG);
+        GOOGLE_APP.add("com.google.android.play.games");
+        GOOGLE_APP.add("com.google.android.wearable.app");
+        GOOGLE_APP.add("com.google.android.wearable.app.cn");
+        GOOGLE_SERVICE.add(GMS_PKG);
+        GOOGLE_SERVICE.add(GSF_PKG);
+        GOOGLE_SERVICE.add("com.google.android.gsf.login");
+        GOOGLE_SERVICE.add("com.google.android.backuptransport");
+        GOOGLE_SERVICE.add("com.google.android.backup");
+        GOOGLE_SERVICE.add("com.google.android.configupdater");
+        GOOGLE_SERVICE.add("com.google.android.syncadapters.contacts");
+        GOOGLE_SERVICE.add("com.google.android.feedback");
+        GOOGLE_SERVICE.add("com.google.android.onetimeinitializer");
+        GOOGLE_SERVICE.add("com.google.android.partnersetup");
+        GOOGLE_SERVICE.add("com.google.android.setupwizard");
+        GOOGLE_SERVICE.add("com.google.android.syncadapters.calendar");
+    }
+
+    public static boolean isGoogleService(String str) {
+        return GOOGLE_SERVICE.contains(str);
+    }
+
+    public static boolean isGoogleAppOrService(String str) {
+        return GOOGLE_APP.contains(str) || GOOGLE_SERVICE.contains(str);
+    }
+
+    private static InstallResult installPackages(Set<String> set, int i) {
+        BlackBoxCore blackBoxCore = BlackBoxCore.get();
+        for (String str : set) {
+            if (!blackBoxCore.isInstalled(str, i)) {
+                try {
+                    BlackBoxCore.getContext().getPackageManager().getApplicationInfo(str, 0);
+                    InstallResult installResultInstallPackageAsUser = blackBoxCore.installPackageAsUser(str, i);
+                    if (!installResultInstallPackageAsUser.success) {
+                        return installResultInstallPackageAsUser;
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                }
+            }
+        }
+        return new InstallResult();
+    }
+
+    private static void uninstallPackages(Set<String> set, int i) {
+        BlackBoxCore blackBoxCore = BlackBoxCore.get();
+        Iterator<String> it = set.iterator();
+        while (it.hasNext()) {
+            blackBoxCore.uninstallPackageAsUser(it.next(), i);
+        }
+    }
+
+    public static InstallResult installGApps(int i) {
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(GOOGLE_SERVICE);
+        hashSet.addAll(GOOGLE_APP);
+        InstallResult installResultInstallPackages = installPackages(hashSet, i);
+        if (!installResultInstallPackages.success) {
+            uninstallGApps(i);
+        }
+        return installResultInstallPackages;
+    }
+
+    public static void uninstallGApps(int i) {
+        uninstallPackages(GOOGLE_SERVICE, i);
+        uninstallPackages(GOOGLE_APP, i);
+    }
+
+    public static void remove(String str) {
+        GOOGLE_SERVICE.remove(str);
+        GOOGLE_APP.remove(str);
+    }
+
+    public static boolean isSupportGms() {
+        try {
+            BlackBoxCore.getPackageManager().getPackageInfo(GMS_PKG, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return false;
+        }
+    }
+
+    public static boolean isInstalledGoogleService(int i) {
+        return BlackBoxCore.get().isInstalled(GMS_PKG, i);
+    }
+}

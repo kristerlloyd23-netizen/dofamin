@@ -1,0 +1,20 @@
+###### Class black.com.android.internal.os.IVibratorServiceStubStatic (black.com.android.internal.os.IVibratorServiceStubStatic)
+.class public interface abstract Lblack/com/android/internal/os/IVibratorServiceStubStatic;
+.super Ljava/lang/Object;
+.source "IVibratorServiceStubStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.os.IVibratorService$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract _check_asInterface(Landroid/os/IBinder;)Ljava/lang/reflect/Method;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BMethodCheckNotProcess;
+    .end annotation
+.end method
+
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+.end method

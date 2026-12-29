@@ -1,0 +1,10 @@
+###### Class black.com.android.internal.telephony.IPhoneSubInfoStubContext (black.com.android.internal.telephony.IPhoneSubInfoStubContext)
+.class public interface abstract Lblack/com/android/internal/telephony/IPhoneSubInfoStubContext;
+.super Ljava/lang/Object;
+.source "IPhoneSubInfoStubContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "com.android.internal.telephony.IPhoneSubInfo$Stub"
+.end annotation

@@ -1,0 +1,1744 @@
+###### Class androidx.core.app.JobIntentService (androidx.core.app.JobIntentService)
+.class public abstract Landroidx/core/app/JobIntentService;
+.super Landroid/app/Service;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/core/app/JobIntentService$CommandProcessor;,
+        Landroidx/core/app/JobIntentService$CompatWorkItem;,
+        Landroidx/core/app/JobIntentService$GenericWorkItem;,
+        Landroidx/core/app/JobIntentService$JobWorkEnqueuer;,
+        Landroidx/core/app/JobIntentService$JobServiceEngineImpl;,
+        Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;,
+        Landroidx/core/app/JobIntentService$CompatJobEngine;,
+        Landroidx/core/app/JobIntentService$WorkEnqueuer;
+    }
+.end annotation
+
+
+# static fields
+.field static final DEBUG:Z = false
+
+.field static final TAG:Ljava/lang/String; = "JobIntentService"
+
+.field static final sClassWorkEnqueuer:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap<",
+            "Landroid/content/ComponentName;",
+            "Landroidx/core/app/JobIntentService$WorkEnqueuer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field static final sLock:Ljava/lang/Object;
+
+
+# instance fields
+.field final mCompatQueue:Ljava/util/ArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/ArrayList<",
+            "Landroidx/core/app/JobIntentService$CompatWorkItem;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+.field mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+.field mDestroyed:Z
+
+.field mInterruptIfStopped:Z
+
+.field mJobImpl:Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+.field mStopped:Z
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 104
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Landroidx/core/app/JobIntentService;->sLock:Ljava/lang/Object;
+
+    .line 105
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Landroidx/core/app/JobIntentService;->sClassWorkEnqueuer:Ljava/util/HashMap;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 3
+
+    .line 415
+    invoke-direct {p0}, Landroid/app/Service;-><init>()V
+
+    const/4 v0, 0x0
+
+    .line 98
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService;->mInterruptIfStopped:Z
+
+    .line 99
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService;->mStopped:Z
+
+    .line 100
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService;->mDestroyed:Z
+
+    .line 416
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_14
+
+    const/4 v0, 0x0
+
+    .line 417
+    iput-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    goto :goto_1b
+
+    .line 419
+    :cond_14
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    :goto_1b
+    return-void
+.end method
+
+.method public static enqueueWork(Landroid/content/Context;Landroid/content/ComponentName;ILandroid/content/Intent;)V
+    .registers 6
+
+    if-eqz p3, :cond_15
+
+    .line 519
+    sget-object v0, Landroidx/core/app/JobIntentService;->sLock:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    const/4 v1, 0x1
+
+    .line 520
+    :try_start_6
+    invoke-static {p0, p1, v1, p2}, Landroidx/core/app/JobIntentService;->getWorkEnqueuer(Landroid/content/Context;Landroid/content/ComponentName;ZI)Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    move-result-object p0
+
+    .line 521
+    invoke-virtual {p0, p2}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->ensureJobId(I)V
+
+    .line 522
+    invoke-virtual {p0, p3}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->enqueueWork(Landroid/content/Intent;)V
+
+    .line 523
+    monitor-exit v0
+
+    return-void
+
+    :catchall_12
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_14
+    .catchall {:try_start_6 .. :try_end_14} :catchall_12
+
+    throw p0
+
+    .line 517
+    :cond_15
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "work must not be null"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public static enqueueWork(Landroid/content/Context;Ljava/lang/Class;ILandroid/content/Intent;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            "Ljava/lang/Class<",
+            "*>;I",
+            "Landroid/content/Intent;",
+            ")V"
+        }
+    .end annotation
+
+    .line 500
+    new-instance v0, Landroid/content/ComponentName;
+
+    invoke-direct {v0, p0, p1}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-static {p0, v0, p2, p3}, Landroidx/core/app/JobIntentService;->enqueueWork(Landroid/content/Context;Landroid/content/ComponentName;ILandroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method static getWorkEnqueuer(Landroid/content/Context;Landroid/content/ComponentName;ZI)Landroidx/core/app/JobIntentService$WorkEnqueuer;
+    .registers 6
+
+    .line 528
+    sget-object v0, Landroidx/core/app/JobIntentService;->sClassWorkEnqueuer:Ljava/util/HashMap;
+
+    invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    if-nez v0, :cond_2b
+
+    .line 530
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-lt v0, v1, :cond_20
+
+    if-eqz p2, :cond_18
+
+    .line 534
+    new-instance p2, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;
+
+    invoke-direct {p2, p0, p1, p3}, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;-><init>(Landroid/content/Context;Landroid/content/ComponentName;I)V
+
+    goto :goto_25
+
+    .line 532
+    :cond_18
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    const-string p1, "Can\'t be here without a job id"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    .line 536
+    :cond_20
+    new-instance p2, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;
+
+    invoke-direct {p2, p0, p1}, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;-><init>(Landroid/content/Context;Landroid/content/ComponentName;)V
+
+    :goto_25
+    move-object v0, p2
+
+    .line 538
+    sget-object p0, Landroidx/core/app/JobIntentService;->sClassWorkEnqueuer:Ljava/util/HashMap;
+
+    invoke-virtual {p0, p1, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_2b
+    return-object v0
+.end method
+
+
+# virtual methods
+.method dequeueWork()Landroidx/core/app/JobIntentService$GenericWorkItem;
+    .registers 4
+
+    .line 639
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mJobImpl:Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+    if-eqz v0, :cond_9
+
+    .line 640
+    invoke-interface {v0}, Landroidx/core/app/JobIntentService$CompatJobEngine;->dequeueWork()Landroidx/core/app/JobIntentService$GenericWorkItem;
+
+    move-result-object v0
+
+    return-object v0
+
+    .line 642
+    :cond_9
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    monitor-enter v0
+
+    .line 643
+    :try_start_c
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    if-lez v1, :cond_1f
+
+    .line 644
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroidx/core/app/JobIntentService$GenericWorkItem;
+
+    monitor-exit v0
+
+    return-object v1
+
+    :cond_1f
+    const/4 v1, 0x0
+
+    .line 646
+    monitor-exit v0
+
+    return-object v1
+
+    :catchall_22
+    move-exception v1
+
+    .line 648
+    monitor-exit v0
+    :try_end_24
+    .catchall {:try_start_c .. :try_end_24} :catchall_22
+
+    throw v1
+.end method
+
+.method doStopCurrentWork()Z
+    .registers 3
+
+    .line 598
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    if-eqz v0, :cond_9
+
+    .line 599
+    iget-boolean v1, p0, Landroidx/core/app/JobIntentService;->mInterruptIfStopped:Z
+
+    invoke-virtual {v0, v1}, Landroidx/core/app/JobIntentService$CommandProcessor;->cancel(Z)Z
+
+    :cond_9
+    const/4 v0, 0x1
+
+    .line 601
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService;->mStopped:Z
+
+    .line 602
+    invoke-virtual {p0}, Landroidx/core/app/JobIntentService;->onStopCurrentWork()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method ensureProcessorRunningLocked(Z)V
+    .registers 4
+
+    .line 607
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    if-nez v0, :cond_1e
+
+    .line 608
+    new-instance v0, Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    invoke-direct {v0, p0}, Landroidx/core/app/JobIntentService$CommandProcessor;-><init>(Landroidx/core/app/JobIntentService;)V
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService;->mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    .line 609
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    if-eqz v0, :cond_14
+
+    if-eqz p1, :cond_14
+
+    .line 610
+    invoke-virtual {v0}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->serviceProcessingStarted()V
+
+    .line 613
+    :cond_14
+    iget-object p1, p0, Landroidx/core/app/JobIntentService;->mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    sget-object v0, Landroid/os/AsyncTask;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/Executor;
+
+    const/4 v1, 0x0
+
+    new-array v1, v1, [Ljava/lang/Void;
+
+    invoke-virtual {p1, v0, v1}, Landroidx/core/app/JobIntentService$CommandProcessor;->executeOnExecutor(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)Landroid/os/AsyncTask;
+
+    :cond_1e
+    return-void
+.end method
+
+.method public isStopped()Z
+    .registers 2
+
+    .line 579
+    iget-boolean v0, p0, Landroidx/core/app/JobIntentService;->mStopped:Z
+
+    return v0
+.end method
+
+.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+    .registers 2
+
+    .line 464
+    iget-object p1, p0, Landroidx/core/app/JobIntentService;->mJobImpl:Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+    if-eqz p1, :cond_9
+
+    .line 465
+    invoke-interface {p1}, Landroidx/core/app/JobIntentService$CompatJobEngine;->compatGetBinder()Landroid/os/IBinder;
+
+    move-result-object p1
+
+    return-object p1
+
+    :cond_9
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method public onCreate()V
+    .registers 4
+
+    .line 425
+    invoke-super {p0}, Landroid/app/Service;->onCreate()V
+
+    .line 427
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x1a
+
+    if-lt v0, v2, :cond_14
+
+    .line 428
+    new-instance v0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+    invoke-direct {v0, p0}, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;-><init>(Landroidx/core/app/JobIntentService;)V
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService;->mJobImpl:Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+    .line 429
+    iput-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    goto :goto_26
+
+    .line 431
+    :cond_14
+    iput-object v1, p0, Landroidx/core/app/JobIntentService;->mJobImpl:Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+    .line 432
+    new-instance v0, Landroid/content/ComponentName;
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-direct {v0, p0, v1}, Landroid/content/ComponentName;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const/4 v1, 0x0
+
+    .line 433
+    invoke-static {p0, v0, v1, v1}, Landroidx/core/app/JobIntentService;->getWorkEnqueuer(Landroid/content/Context;Landroid/content/ComponentName;ZI)Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    :goto_26
+    return-void
+.end method
+
+.method public onDestroy()V
+    .registers 3
+
+    .line 475
+    invoke-super {p0}, Landroid/app/Service;->onDestroy()V
+
+    .line 476
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    if-eqz v0, :cond_15
+
+    .line 477
+    monitor-enter v0
+
+    const/4 v1, 0x1
+
+    .line 478
+    :try_start_9
+    iput-boolean v1, p0, Landroidx/core/app/JobIntentService;->mDestroyed:Z
+
+    .line 479
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    invoke-virtual {v1}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->serviceProcessingFinished()V
+
+    .line 480
+    monitor-exit v0
+
+    goto :goto_15
+
+    :catchall_12
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_14
+    .catchall {:try_start_9 .. :try_end_14} :catchall_12
+
+    throw v1
+
+    :cond_15
+    :goto_15
+    return-void
+.end method
+
+.method protected abstract onHandleWork(Landroid/content/Intent;)V
+.end method
+
+.method public onStartCommand(Landroid/content/Intent;II)I
+    .registers 6
+
+    .line 443
+    iget-object p2, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    if-eqz p2, :cond_28
+
+    .line 444
+    iget-object p2, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    invoke-virtual {p2}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->serviceStartReceived()V
+
+    .line 446
+    iget-object p2, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    monitor-enter p2
+
+    .line 447
+    :try_start_c
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    new-instance v1, Landroidx/core/app/JobIntentService$CompatWorkItem;
+
+    if-eqz p1, :cond_13
+
+    goto :goto_18
+
+    :cond_13
+    new-instance p1, Landroid/content/Intent;
+
+    invoke-direct {p1}, Landroid/content/Intent;-><init>()V
+
+    :goto_18
+    invoke-direct {v1, p0, p1, p3}, Landroidx/core/app/JobIntentService$CompatWorkItem;-><init>(Landroidx/core/app/JobIntentService;Landroid/content/Intent;I)V
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    const/4 p1, 0x1
+
+    .line 449
+    invoke-virtual {p0, p1}, Landroidx/core/app/JobIntentService;->ensureProcessorRunningLocked(Z)V
+
+    .line 450
+    monitor-exit p2
+
+    const/4 p1, 0x3
+
+    return p1
+
+    :catchall_25
+    move-exception p1
+
+    monitor-exit p2
+    :try_end_27
+    .catchall {:try_start_c .. :try_end_27} :catchall_25
+
+    throw p1
+
+    :cond_28
+    const/4 p1, 0x2
+
+    return p1
+.end method
+
+.method public onStopCurrentWork()Z
+    .registers 2
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method processorFinished()V
+    .registers 3
+
+    .line 618
+    iget-object v0, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    if-eqz v0, :cond_27
+
+    .line 619
+    monitor-enter v0
+
+    const/4 v1, 0x0
+
+    .line 620
+    :try_start_6
+    iput-object v1, p0, Landroidx/core/app/JobIntentService;->mCurProcessor:Landroidx/core/app/JobIntentService$CommandProcessor;
+
+    .line 629
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    if-eqz v1, :cond_19
+
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatQueue:Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    if-lez v1, :cond_19
+
+    const/4 v1, 0x0
+
+    .line 630
+    invoke-virtual {p0, v1}, Landroidx/core/app/JobIntentService;->ensureProcessorRunningLocked(Z)V
+
+    goto :goto_22
+
+    .line 631
+    :cond_19
+    iget-boolean v1, p0, Landroidx/core/app/JobIntentService;->mDestroyed:Z
+
+    if-nez v1, :cond_22
+
+    .line 632
+    iget-object v1, p0, Landroidx/core/app/JobIntentService;->mCompatWorkEnqueuer:Landroidx/core/app/JobIntentService$WorkEnqueuer;
+
+    invoke-virtual {v1}, Landroidx/core/app/JobIntentService$WorkEnqueuer;->serviceProcessingFinished()V
+
+    .line 634
+    :cond_22
+    :goto_22
+    monitor-exit v0
+
+    goto :goto_27
+
+    :catchall_24
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_26
+    .catchall {:try_start_6 .. :try_end_26} :catchall_24
+
+    throw v1
+
+    :cond_27
+    :goto_27
+    return-void
+.end method
+
+.method public setInterruptIfStopped(Z)V
+    .registers 2
+
+    .line 571
+    iput-boolean p1, p0, Landroidx/core/app/JobIntentService;->mInterruptIfStopped:Z
+
+    return-void
+.end method
+
+###### Class androidx.core.app.JobIntentService.CommandProcessor (androidx.core.app.JobIntentService$CommandProcessor)
+.class final Landroidx/core/app/JobIntentService$CommandProcessor;
+.super Landroid/os/AsyncTask;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x10
+    name = "CommandProcessor"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Landroid/os/AsyncTask<",
+        "Ljava/lang/Void;",
+        "Ljava/lang/Void;",
+        "Ljava/lang/Void;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Landroidx/core/app/JobIntentService;
+
+
+# direct methods
+.method constructor <init>(Landroidx/core/app/JobIntentService;)V
+    .registers 2
+
+    .line 382
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$CommandProcessor;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-direct {p0}, Landroid/os/AsyncTask;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected bridge synthetic doInBackground([Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+
+    .line 382
+    check-cast p1, [Ljava/lang/Void;
+
+    invoke-virtual {p0, p1}, Landroidx/core/app/JobIntentService$CommandProcessor;->doInBackground([Ljava/lang/Void;)Ljava/lang/Void;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method protected varargs doInBackground([Ljava/lang/Void;)Ljava/lang/Void;
+    .registers 4
+
+    .line 389
+    :goto_0
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CommandProcessor;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-virtual {p1}, Landroidx/core/app/JobIntentService;->dequeueWork()Landroidx/core/app/JobIntentService$GenericWorkItem;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_15
+
+    .line 391
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CommandProcessor;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-interface {p1}, Landroidx/core/app/JobIntentService$GenericWorkItem;->getIntent()Landroid/content/Intent;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroidx/core/app/JobIntentService;->onHandleWork(Landroid/content/Intent;)V
+
+    .line 393
+    invoke-interface {p1}, Landroidx/core/app/JobIntentService$GenericWorkItem;->complete()V
+
+    goto :goto_0
+
+    :cond_15
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method protected bridge synthetic onCancelled(Ljava/lang/Object;)V
+    .registers 2
+
+    .line 382
+    check-cast p1, Ljava/lang/Void;
+
+    invoke-virtual {p0, p1}, Landroidx/core/app/JobIntentService$CommandProcessor;->onCancelled(Ljava/lang/Void;)V
+
+    return-void
+.end method
+
+.method protected onCancelled(Ljava/lang/Void;)V
+    .registers 2
+
+    .line 403
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CommandProcessor;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-virtual {p1}, Landroidx/core/app/JobIntentService;->processorFinished()V
+
+    return-void
+.end method
+
+.method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V
+    .registers 2
+
+    .line 382
+    check-cast p1, Ljava/lang/Void;
+
+    invoke-virtual {p0, p1}, Landroidx/core/app/JobIntentService$CommandProcessor;->onPostExecute(Ljava/lang/Void;)V
+
+    return-void
+.end method
+
+.method protected onPostExecute(Ljava/lang/Void;)V
+    .registers 2
+
+    .line 408
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CommandProcessor;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-virtual {p1}, Landroidx/core/app/JobIntentService;->processorFinished()V
+
+    return-void
+.end method
+
+###### Class androidx.core.app.JobIntentService.CompatJobEngine (androidx.core.app.JobIntentService$CompatJobEngine)
+.class interface abstract Landroidx/core/app/JobIntentService$CompatJobEngine;
+.super Ljava/lang/Object;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x608
+    name = "CompatJobEngine"
+.end annotation
+
+
+# virtual methods
+.method public abstract compatGetBinder()Landroid/os/IBinder;
+.end method
+
+.method public abstract dequeueWork()Landroidx/core/app/JobIntentService$GenericWorkItem;
+.end method
+
+###### Class androidx.core.app.JobIntentService.CompatWorkEnqueuer (androidx.core.app.JobIntentService$CompatWorkEnqueuer)
+.class final Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;
+.super Landroidx/core/app/JobIntentService$WorkEnqueuer;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = "CompatWorkEnqueuer"
+.end annotation
+
+
+# instance fields
+.field private final mContext:Landroid/content/Context;
+
+.field private final mLaunchWakeLock:Landroid/os/PowerManager$WakeLock;
+
+.field mLaunchingService:Z
+
+.field private final mRunWakeLock:Landroid/os/PowerManager$WakeLock;
+
+.field mServiceProcessing:Z
+
+
+# direct methods
+.method constructor <init>(Landroid/content/Context;Landroid/content/ComponentName;)V
+    .registers 6
+
+    .line 162
+    invoke-direct {p0, p2}, Landroidx/core/app/JobIntentService$WorkEnqueuer;-><init>(Landroid/content/ComponentName;)V
+
+    .line 163
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mContext:Landroid/content/Context;
+
+    const-string v0, "power"
+
+    .line 167
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/os/PowerManager;
+
+    .line 168
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 169
+    invoke-virtual {p2}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ":launch"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    .line 168
+    invoke-virtual {p1, v1, v0}, Landroid/os/PowerManager;->newWakeLock(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    const/4 v2, 0x0
+
+    .line 170
+    invoke-virtual {v0, v2}, Landroid/os/PowerManager$WakeLock;->setReferenceCounted(Z)V
+
+    .line 171
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 172
+    invoke-virtual {p2}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p2, ":run"
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    .line 171
+    invoke-virtual {p1, v1, p2}, Landroid/os/PowerManager;->newWakeLock(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mRunWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    .line 173
+    invoke-virtual {p1, v2}, Landroid/os/PowerManager$WakeLock;->setReferenceCounted(Z)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method enqueueWork(Landroid/content/Intent;)V
+    .registers 4
+
+    .line 178
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0, p1}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
+
+    .line 179
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mComponentName:Landroid/content/ComponentName;
+
+    invoke-virtual {v0, p1}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+
+    .line 181
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mContext:Landroid/content/Context;
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_2b
+
+    .line 182
+    monitor-enter p0
+
+    .line 183
+    :try_start_13
+    iget-boolean p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchingService:Z
+
+    if-nez p1, :cond_26
+
+    const/4 p1, 0x1
+
+    .line 184
+    iput-boolean p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchingService:Z
+
+    .line 185
+    iget-boolean p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mServiceProcessing:Z
+
+    if-nez p1, :cond_26
+
+    .line 191
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    const-wide/32 v0, 0xea60
+
+    invoke-virtual {p1, v0, v1}, Landroid/os/PowerManager$WakeLock;->acquire(J)V
+
+    .line 194
+    :cond_26
+    monitor-exit p0
+
+    goto :goto_2b
+
+    :catchall_28
+    move-exception p1
+
+    monitor-exit p0
+    :try_end_2a
+    .catchall {:try_start_13 .. :try_end_2a} :catchall_28
+
+    throw p1
+
+    :cond_2b
+    :goto_2b
+    return-void
+.end method
+
+.method public serviceProcessingFinished()V
+    .registers 4
+
+    .line 223
+    monitor-enter p0
+
+    .line 224
+    :try_start_1
+    iget-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mServiceProcessing:Z
+
+    if-eqz v0, :cond_19
+
+    .line 227
+    iget-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchingService:Z
+
+    if-eqz v0, :cond_11
+
+    .line 228
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    const-wide/32 v1, 0xea60
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/PowerManager$WakeLock;->acquire(J)V
+
+    :cond_11
+    const/4 v0, 0x0
+
+    .line 230
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mServiceProcessing:Z
+
+    .line 231
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mRunWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->release()V
+
+    .line 233
+    :cond_19
+    monitor-exit p0
+
+    return-void
+
+    :catchall_1b
+    move-exception v0
+
+    monitor-exit p0
+    :try_end_1d
+    .catchall {:try_start_1 .. :try_end_1d} :catchall_1b
+
+    throw v0
+.end method
+
+.method public serviceProcessingStarted()V
+    .registers 4
+
+    .line 209
+    monitor-enter p0
+
+    .line 211
+    :try_start_1
+    iget-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mServiceProcessing:Z
+
+    if-nez v0, :cond_15
+
+    const/4 v0, 0x1
+
+    .line 212
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mServiceProcessing:Z
+
+    .line 215
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mRunWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    const-wide/32 v1, 0x927c0
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/PowerManager$WakeLock;->acquire(J)V
+
+    .line 216
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchWakeLock:Landroid/os/PowerManager$WakeLock;
+
+    invoke-virtual {v0}, Landroid/os/PowerManager$WakeLock;->release()V
+
+    .line 218
+    :cond_15
+    monitor-exit p0
+
+    return-void
+
+    :catchall_17
+    move-exception v0
+
+    monitor-exit p0
+    :try_end_19
+    .catchall {:try_start_1 .. :try_end_19} :catchall_17
+
+    throw v0
+.end method
+
+.method public serviceStartReceived()V
+    .registers 2
+
+    .line 200
+    monitor-enter p0
+
+    const/4 v0, 0x0
+
+    .line 203
+    :try_start_2
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService$CompatWorkEnqueuer;->mLaunchingService:Z
+
+    .line 204
+    monitor-exit p0
+
+    return-void
+
+    :catchall_6
+    move-exception v0
+
+    monitor-exit p0
+    :try_end_8
+    .catchall {:try_start_2 .. :try_end_8} :catchall_6
+
+    throw v0
+.end method
+
+###### Class androidx.core.app.JobIntentService.CompatWorkItem (androidx.core.app.JobIntentService$CompatWorkItem)
+.class final Landroidx/core/app/JobIntentService$CompatWorkItem;
+.super Ljava/lang/Object;
+.source "JobIntentService.java"
+
+# interfaces
+.implements Landroidx/core/app/JobIntentService$GenericWorkItem;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x10
+    name = "CompatWorkItem"
+.end annotation
+
+
+# instance fields
+.field final mIntent:Landroid/content/Intent;
+
+.field final mStartId:I
+
+.field final synthetic this$0:Landroidx/core/app/JobIntentService;
+
+
+# direct methods
+.method constructor <init>(Landroidx/core/app/JobIntentService;Landroid/content/Intent;I)V
+    .registers 4
+
+    .line 362
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->this$0:Landroidx/core/app/JobIntentService;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 363
+    iput-object p2, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->mIntent:Landroid/content/Intent;
+
+    .line 364
+    iput p3, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->mStartId:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public complete()V
+    .registers 3
+
+    .line 375
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->this$0:Landroidx/core/app/JobIntentService;
+
+    iget v1, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->mStartId:I
+
+    invoke-virtual {v0, v1}, Landroidx/core/app/JobIntentService;->stopSelf(I)V
+
+    return-void
+.end method
+
+.method public getIntent()Landroid/content/Intent;
+    .registers 2
+
+    .line 369
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$CompatWorkItem;->mIntent:Landroid/content/Intent;
+
+    return-object v0
+.end method
+
+###### Class androidx.core.app.JobIntentService.GenericWorkItem (androidx.core.app.JobIntentService$GenericWorkItem)
+.class interface abstract Landroidx/core/app/JobIntentService$GenericWorkItem;
+.super Ljava/lang/Object;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x608
+    name = "GenericWorkItem"
+.end annotation
+
+
+# virtual methods
+.method public abstract complete()V
+.end method
+
+.method public abstract getIntent()Landroid/content/Intent;
+.end method
+
+###### Class androidx.core.app.JobIntentService.JobServiceEngineImpl (androidx.core.app.JobIntentService$JobServiceEngineImpl)
+.class final Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+.super Landroid/app/job/JobServiceEngine;
+.source "JobIntentService.java"
+
+# interfaces
+.implements Landroidx/core/app/JobIntentService$CompatJobEngine;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = "JobServiceEngineImpl"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;
+    }
+.end annotation
+
+
+# static fields
+.field static final DEBUG:Z = false
+
+.field static final TAG:Ljava/lang/String; = "JobServiceEngineImpl"
+
+
+# instance fields
+.field final mLock:Ljava/lang/Object;
+
+.field mParams:Landroid/app/job/JobParameters;
+
+.field final mService:Landroidx/core/app/JobIntentService;
+
+
+# direct methods
+.method constructor <init>(Landroidx/core/app/JobIntentService;)V
+    .registers 3
+
+    .line 274
+    invoke-direct {p0, p1}, Landroid/app/job/JobServiceEngine;-><init>(Landroid/app/Service;)V
+
+    .line 248
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object v0, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mLock:Ljava/lang/Object;
+
+    .line 275
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mService:Landroidx/core/app/JobIntentService;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public compatGetBinder()Landroid/os/IBinder;
+    .registers 2
+
+    .line 280
+    invoke-virtual {p0}, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->getBinder()Landroid/os/IBinder;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public dequeueWork()Landroidx/core/app/JobIntentService$GenericWorkItem;
+    .registers 4
+
+    .line 310
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mLock:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 311
+    :try_start_3
+    iget-object v1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_a
+
+    .line 312
+    monitor-exit v0
+
+    return-object v2
+
+    .line 314
+    :cond_a
+    iget-object v1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    invoke-virtual {v1}, Landroid/app/job/JobParameters;->dequeueWork()Landroid/app/job/JobWorkItem;
+
+    move-result-object v1
+
+    .line 315
+    monitor-exit v0
+    :try_end_11
+    .catchall {:try_start_3 .. :try_end_11} :catchall_27
+
+    if-eqz v1, :cond_26
+
+    .line 317
+    invoke-virtual {v1}, Landroid/app/job/JobWorkItem;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    iget-object v2, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mService:Landroidx/core/app/JobIntentService;
+
+    invoke-virtual {v2}, Landroidx/core/app/JobIntentService;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Landroid/content/Intent;->setExtrasClassLoader(Ljava/lang/ClassLoader;)V
+
+    .line 318
+    new-instance v0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;
+
+    invoke-direct {v0, p0, v1}, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;-><init>(Landroidx/core/app/JobIntentService$JobServiceEngineImpl;Landroid/app/job/JobWorkItem;)V
+
+    return-object v0
+
+    :cond_26
+    return-object v2
+
+    :catchall_27
+    move-exception v1
+
+    .line 315
+    :try_start_28
+    monitor-exit v0
+    :try_end_29
+    .catchall {:try_start_28 .. :try_end_29} :catchall_27
+
+    throw v1
+.end method
+
+.method public onStartJob(Landroid/app/job/JobParameters;)Z
+    .registers 3
+
+    .line 286
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    .line 288
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mService:Landroidx/core/app/JobIntentService;
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p1, v0}, Landroidx/core/app/JobIntentService;->ensureProcessorRunningLocked(Z)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public onStopJob(Landroid/app/job/JobParameters;)Z
+    .registers 4
+
+    .line 295
+    iget-object p1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mService:Landroidx/core/app/JobIntentService;
+
+    invoke-virtual {p1}, Landroidx/core/app/JobIntentService;->doStopCurrentWork()Z
+
+    move-result p1
+
+    .line 296
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mLock:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    const/4 v1, 0x0
+
+    .line 299
+    :try_start_a
+    iput-object v1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    .line 300
+    monitor-exit v0
+
+    return p1
+
+    :catchall_e
+    move-exception p1
+
+    monitor-exit v0
+    :try_end_10
+    .catchall {:try_start_a .. :try_end_10} :catchall_e
+
+    throw p1
+.end method
+
+###### Class androidx.core.app.JobIntentService.JobServiceEngineImpl.WrapperWorkItem (androidx.core.app.JobIntentService$JobServiceEngineImpl$WrapperWorkItem)
+.class final Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;
+.super Ljava/lang/Object;
+.source "JobIntentService.java"
+
+# interfaces
+.implements Landroidx/core/app/JobIntentService$GenericWorkItem;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x10
+    name = "WrapperWorkItem"
+.end annotation
+
+
+# instance fields
+.field final mJobWork:Landroid/app/job/JobWorkItem;
+
+.field final synthetic this$0:Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+
+# direct methods
+.method constructor <init>(Landroidx/core/app/JobIntentService$JobServiceEngineImpl;Landroid/app/job/JobWorkItem;)V
+    .registers 3
+
+    .line 254
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->this$0:Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 255
+    iput-object p2, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->mJobWork:Landroid/app/job/JobWorkItem;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public complete()V
+    .registers 4
+
+    .line 265
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->this$0:Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+    iget-object v0, v0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mLock:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    .line 266
+    :try_start_5
+    iget-object v1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->this$0:Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+    iget-object v1, v1, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    if-eqz v1, :cond_14
+
+    .line 267
+    iget-object v1, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->this$0:Landroidx/core/app/JobIntentService$JobServiceEngineImpl;
+
+    iget-object v1, v1, Landroidx/core/app/JobIntentService$JobServiceEngineImpl;->mParams:Landroid/app/job/JobParameters;
+
+    iget-object v2, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->mJobWork:Landroid/app/job/JobWorkItem;
+
+    invoke-virtual {v1, v2}, Landroid/app/job/JobParameters;->completeWork(Landroid/app/job/JobWorkItem;)V
+
+    .line 269
+    :cond_14
+    monitor-exit v0
+
+    return-void
+
+    :catchall_16
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_18
+    .catchall {:try_start_5 .. :try_end_18} :catchall_16
+
+    throw v1
+.end method
+
+.method public getIntent()Landroid/content/Intent;
+    .registers 2
+
+    .line 260
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobServiceEngineImpl$WrapperWorkItem;->mJobWork:Landroid/app/job/JobWorkItem;
+
+    invoke-virtual {v0}, Landroid/app/job/JobWorkItem;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+###### Class androidx.core.app.JobIntentService.JobWorkEnqueuer (androidx.core.app.JobIntentService$JobWorkEnqueuer)
+.class final Landroidx/core/app/JobIntentService$JobWorkEnqueuer;
+.super Landroidx/core/app/JobIntentService$WorkEnqueuer;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x18
+    name = "JobWorkEnqueuer"
+.end annotation
+
+
+# instance fields
+.field private final mJobInfo:Landroid/app/job/JobInfo;
+
+.field private final mJobScheduler:Landroid/app/job/JobScheduler;
+
+
+# direct methods
+.method constructor <init>(Landroid/content/Context;Landroid/content/ComponentName;I)V
+    .registers 6
+
+    .line 331
+    invoke-direct {p0, p2}, Landroidx/core/app/JobIntentService$WorkEnqueuer;-><init>(Landroid/content/ComponentName;)V
+
+    .line 332
+    invoke-virtual {p0, p3}, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->ensureJobId(I)V
+
+    .line 333
+    new-instance p2, Landroid/app/job/JobInfo$Builder;
+
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->mComponentName:Landroid/content/ComponentName;
+
+    invoke-direct {p2, p3, v0}, Landroid/app/job/JobInfo$Builder;-><init>(ILandroid/content/ComponentName;)V
+
+    const-wide/16 v0, 0x0
+
+    .line 334
+    invoke-virtual {p2, v0, v1}, Landroid/app/job/JobInfo$Builder;->setOverrideDeadline(J)Landroid/app/job/JobInfo$Builder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Landroid/app/job/JobInfo$Builder;->build()Landroid/app/job/JobInfo;
+
+    move-result-object p2
+
+    iput-object p2, p0, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->mJobInfo:Landroid/app/job/JobInfo;
+
+    .line 335
+    invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object p1
+
+    const-string p2, "jobscheduler"
+
+    invoke-virtual {p1, p2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/app/job/JobScheduler;
+
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->mJobScheduler:Landroid/app/job/JobScheduler;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method enqueueWork(Landroid/content/Intent;)V
+    .registers 5
+
+    .line 342
+    iget-object v0, p0, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->mJobScheduler:Landroid/app/job/JobScheduler;
+
+    iget-object v1, p0, Landroidx/core/app/JobIntentService$JobWorkEnqueuer;->mJobInfo:Landroid/app/job/JobInfo;
+
+    new-instance v2, Landroid/app/job/JobWorkItem;
+
+    invoke-direct {v2, p1}, Landroid/app/job/JobWorkItem;-><init>(Landroid/content/Intent;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/job/JobScheduler;->enqueue(Landroid/app/job/JobInfo;Landroid/app/job/JobWorkItem;)I
+
+    return-void
+.end method
+
+###### Class androidx.core.app.JobIntentService.WorkEnqueuer (androidx.core.app.JobIntentService$WorkEnqueuer)
+.class abstract Landroidx/core/app/JobIntentService$WorkEnqueuer;
+.super Ljava/lang/Object;
+.source "JobIntentService.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/core/app/JobIntentService;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x408
+    name = "WorkEnqueuer"
+.end annotation
+
+
+# instance fields
+.field final mComponentName:Landroid/content/ComponentName;
+
+.field mHasJobId:Z
+
+.field mJobId:I
+
+
+# direct methods
+.method constructor <init>(Landroid/content/ComponentName;)V
+    .registers 2
+
+    .line 117
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 118
+    iput-object p1, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mComponentName:Landroid/content/ComponentName;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method abstract enqueueWork(Landroid/content/Intent;)V
+.end method
+
+.method ensureJobId(I)V
+    .registers 5
+
+    .line 122
+    iget-boolean v0, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mHasJobId:Z
+
+    if-nez v0, :cond_a
+
+    const/4 v0, 0x1
+
+    .line 123
+    iput-boolean v0, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mHasJobId:Z
+
+    .line 124
+    iput p1, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mJobId:I
+
+    goto :goto_e
+
+    .line 125
+    :cond_a
+    iget v0, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mJobId:I
+
+    if-ne v0, p1, :cond_f
+
+    :goto_e
+    return-void
+
+    .line 126
+    :cond_f
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Given job ID "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " is different than previous "
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget p1, p0, Landroidx/core/app/JobIntentService$WorkEnqueuer;->mJobId:I
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public serviceProcessingFinished()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public serviceProcessingStarted()V
+    .registers 1
+
+    return-void
+.end method
+
+.method public serviceStartReceived()V
+    .registers 1
+
+    return-void
+.end method

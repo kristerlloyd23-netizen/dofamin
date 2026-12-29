@@ -1,0 +1,10 @@
+###### Class black.android.media.session.ISessionManagerContext (black.android.media.session.ISessionManagerContext)
+.class public interface abstract Lblack/android/media/session/ISessionManagerContext;
+.super Ljava/lang/Object;
+.source "ISessionManagerContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.media.session.ISessionManager"
+.end annotation

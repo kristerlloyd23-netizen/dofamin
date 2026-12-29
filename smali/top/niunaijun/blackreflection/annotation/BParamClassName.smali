@@ -1,0 +1,24 @@
+###### Class top.niunaijun.blackreflection.annotation.BParamClassName (top.niunaijun.blackreflection.annotation.BParamClassName)
+.class public interface abstract annotation Ltop/niunaijun/blackreflection/annotation/BParamClassName;
+.super Ljava/lang/Object;
+.source "BParamClassName.java"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->RUNTIME:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+
+.annotation runtime Ljava/lang/annotation/Target;
+    value = {
+        .enum Ljava/lang/annotation/ElementType;->PARAMETER:Ljava/lang/annotation/ElementType;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract value()Ljava/lang/String;
+.end method

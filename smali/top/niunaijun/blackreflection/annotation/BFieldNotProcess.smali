@@ -1,0 +1,19 @@
+###### Class top.niunaijun.blackreflection.annotation.BFieldNotProcess (top.niunaijun.blackreflection.annotation.BFieldNotProcess)
+.class public interface abstract annotation Ltop/niunaijun/blackreflection/annotation/BFieldNotProcess;
+.super Ljava/lang/Object;
+.source "BFieldNotProcess.java"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->RUNTIME:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+
+.annotation runtime Ljava/lang/annotation/Target;
+    value = {
+        .enum Ljava/lang/annotation/ElementType;->METHOD:Ljava/lang/annotation/ElementType;
+    }
+.end annotation

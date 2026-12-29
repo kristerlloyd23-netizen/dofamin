@@ -1,0 +1,325 @@
+###### Class org.osmdroid.views.overlay.advancedpolyline.ColorHelper (org.osmdroid.views.overlay.advancedpolyline.ColorHelper)
+.class public Lorg/osmdroid/views/overlay/advancedpolyline/ColorHelper;
+.super Ljava/lang/Object;
+.source "ColorHelper.java"
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 14
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static HSLToColor(FFF)I
+    .registers 6
+
+    const/high16 v0, 0x40000000    # 2.0f
+
+    mul-float v1, p2, v0
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    sub-float/2addr v1, v2
+
+    .line 26
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v1
+
+    sub-float v1, v2, v1
+
+    mul-float v1, v1, p1
+
+    const/high16 p1, 0x3f000000    # 0.5f
+
+    mul-float p1, p1, v1
+
+    sub-float/2addr p2, p1
+
+    const/high16 p1, 0x42700000    # 60.0f
+
+    div-float p1, p0, p1
+
+    rem-float/2addr p1, v0
+
+    sub-float/2addr p1, v2
+
+    .line 28
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    sub-float/2addr v2, p1
+
+    mul-float v2, v2, v1
+
+    float-to-int p0, p0
+
+    .line 30
+    div-int/lit8 p0, p0, 0x3c
+
+    const/4 p1, 0x0
+
+    const/high16 v0, 0x437f0000    # 255.0f
+
+    packed-switch p0, :pswitch_data_c0
+
+    const/4 p0, 0x0
+
+    const/4 p2, 0x0
+
+    const/4 v1, 0x0
+
+    goto/16 :goto_ad
+
+    :pswitch_2f
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 62
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    mul-float v1, p2, v0
+
+    .line 63
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 64
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    goto :goto_ad
+
+    :pswitch_44
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 56
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    mul-float v2, p2, v0
+
+    .line 57
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 58
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    goto :goto_6d
+
+    :pswitch_59
+    mul-float p0, p2, v0
+
+    .line 51
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 52
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v2
+
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 53
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    :goto_6d
+    move v1, v2
+
+    goto :goto_ad
+
+    :pswitch_6f
+    mul-float p0, p2, v0
+
+    .line 46
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 47
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 48
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    goto :goto_ad
+
+    :pswitch_84
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 41
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 42
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    mul-float p2, p2, v0
+
+    .line 43
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    goto :goto_ad
+
+    :pswitch_99
+    add-float/2addr v1, p2
+
+    mul-float v1, v1, v0
+
+    .line 36
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    add-float/2addr v2, p2
+
+    mul-float v2, v2, v0
+
+    .line 37
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+
+    move-result v1
+
+    mul-float p2, p2, v0
+
+    .line 38
+    invoke-static {p2}, Ljava/lang/Math;->round(F)I
+
+    move-result p2
+
+    :goto_ad
+    const/16 v0, 0xff
+
+    .line 68
+    invoke-static {p0, p1, v0}, Lorg/osmdroid/views/overlay/advancedpolyline/ColorHelper;->constrain(III)I
+
+    move-result p0
+
+    .line 69
+    invoke-static {v1, p1, v0}, Lorg/osmdroid/views/overlay/advancedpolyline/ColorHelper;->constrain(III)I
+
+    move-result v1
+
+    .line 70
+    invoke-static {p2, p1, v0}, Lorg/osmdroid/views/overlay/advancedpolyline/ColorHelper;->constrain(III)I
+
+    move-result p1
+
+    .line 72
+    invoke-static {p0, v1, p1}, Landroid/graphics/Color;->rgb(III)I
+
+    move-result p0
+
+    return p0
+
+    :pswitch_data_c0
+    .packed-switch 0x0
+        :pswitch_99
+        :pswitch_84
+        :pswitch_6f
+        :pswitch_59
+        :pswitch_44
+        :pswitch_2f
+        :pswitch_2f
+    .end packed-switch
+.end method
+
+.method public static constrain(FFF)F
+    .registers 4
+
+    cmpg-float v0, p0, p1
+
+    if-gez v0, :cond_6
+
+    move p0, p1
+
+    goto :goto_b
+
+    :cond_6
+    cmpl-float p1, p0, p2
+
+    if-lez p1, :cond_b
+
+    move p0, p2
+
+    :cond_b
+    :goto_b
+    return p0
+.end method
+
+.method private static constrain(III)I
+    .registers 3
+
+    if-ge p0, p1, :cond_4
+
+    move p0, p1
+
+    goto :goto_7
+
+    :cond_4
+    if-le p0, p2, :cond_7
+
+    move p0, p2
+
+    :cond_7
+    :goto_7
+    return p0
+.end method

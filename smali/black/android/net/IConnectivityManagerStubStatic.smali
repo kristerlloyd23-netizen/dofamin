@@ -1,0 +1,20 @@
+###### Class black.android.net.IConnectivityManagerStubStatic (black.android.net.IConnectivityManagerStubStatic)
+.class public interface abstract Lblack/android/net/IConnectivityManagerStubStatic;
+.super Ljava/lang/Object;
+.source "IConnectivityManagerStubStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.net.IConnectivityManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract _check_asInterface(Landroid/os/IBinder;)Ljava/lang/reflect/Method;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BMethodCheckNotProcess;
+    .end annotation
+.end method
+
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+.end method

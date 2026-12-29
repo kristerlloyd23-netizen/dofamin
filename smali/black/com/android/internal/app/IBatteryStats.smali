@@ -1,0 +1,43 @@
+###### Class black.com.android.internal.app.IBatteryStats (black.com.android.internal.app.IBatteryStats)
+.class public interface abstract Lblack/com/android/internal/app/IBatteryStats;
+.super Ljava/lang/Object;
+.source "IBatteryStats.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/com/android/internal/app/IBatteryStats$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "com.android.internal.app.IBatteryStats"
+.end annotation
+
+###### Class black.com.android.internal.app.IBatteryStats.Stub (black.com.android.internal.app.IBatteryStats$Stub)
+.class public interface abstract Lblack/com/android/internal/app/IBatteryStats$Stub;
+.super Ljava/lang/Object;
+.source "IBatteryStats.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/com/android/internal/app/IBatteryStats;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "com.android.internal.app.IBatteryStats$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

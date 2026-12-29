@@ -1,0 +1,10 @@
+###### Class black.android.app.ISearchManagerStatic (black.android.app.ISearchManagerStatic)
+.class public interface abstract Lblack/android/app/ISearchManagerStatic;
+.super Ljava/lang/Object;
+.source "ISearchManagerStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.app.ISearchManager"
+.end annotation

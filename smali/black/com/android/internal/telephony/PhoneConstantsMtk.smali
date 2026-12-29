@@ -1,0 +1,17 @@
+###### Class black.com.android.internal.telephony.PhoneConstantsMtk (black.com.android.internal.telephony.PhoneConstantsMtk)
+.class public interface abstract Lblack/com/android/internal/telephony/PhoneConstantsMtk;
+.super Ljava/lang/Object;
+.source "PhoneConstantsMtk.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "com.android.internal.telephony.PhoneConstants"
+.end annotation
+
+
+# virtual methods
+.method public abstract GEMINI_SIM_NUM()I
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticField;
+    .end annotation
+.end method

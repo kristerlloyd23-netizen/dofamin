@@ -1,0 +1,10 @@
+###### Class black.android.os.storage.IStorageManagerStubContext (black.android.os.storage.IStorageManagerStubContext)
+.class public interface abstract Lblack/android/os/storage/IStorageManagerStubContext;
+.super Ljava/lang/Object;
+.source "IStorageManagerStubContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.os.storage.IStorageManager$Stub"
+.end annotation

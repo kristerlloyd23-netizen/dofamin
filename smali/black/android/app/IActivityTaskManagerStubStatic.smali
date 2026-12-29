@@ -1,0 +1,20 @@
+###### Class black.android.app.IActivityTaskManagerStubStatic (black.android.app.IActivityTaskManagerStubStatic)
+.class public interface abstract Lblack/android/app/IActivityTaskManagerStubStatic;
+.super Ljava/lang/Object;
+.source "IActivityTaskManagerStubStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.app.IActivityTaskManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract _check_asInterface(Landroid/os/IBinder;)Ljava/lang/reflect/Method;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BMethodCheckNotProcess;
+    .end annotation
+.end method
+
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+.end method

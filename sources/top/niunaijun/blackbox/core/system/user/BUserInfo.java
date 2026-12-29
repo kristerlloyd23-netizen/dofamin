@@ -1,0 +1,52 @@
+package top.niunaijun.blackbox.core.system.user;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class BUserInfo implements Parcelable {
+    public static final Parcelable.Creator<BUserInfo> CREATOR = new Parcelable.Creator<BUserInfo>() { // from class: top.niunaijun.blackbox.core.system.user.BUserInfo.1
+        @Override // android.os.Parcelable.Creator
+        public BUserInfo createFromParcel(Parcel parcel) {
+            return new BUserInfo(parcel);
+        }
+
+        @Override // android.os.Parcelable.Creator
+        public BUserInfo[] newArray(int i) {
+            return new BUserInfo[i];
+        }
+    };
+    public long createTime;
+    public int id;
+    public String name;
+    public BUserStatus status;
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    BUserInfo() {
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.id);
+        BUserStatus bUserStatus = this.status;
+        parcel.writeInt(bUserStatus == null ? -1 : bUserStatus.ordinal());
+        parcel.writeString(this.name);
+        parcel.writeLong(this.createTime);
+    }
+
+    protected BUserInfo(Parcel parcel) {
+        this.id = parcel.readInt();
+        int i = parcel.readInt();
+        this.status = i == -1 ? null : BUserStatus.values()[i];
+        this.name = parcel.readString();
+        this.createTime = parcel.readLong();
+    }
+
+    public String toString() {
+        return "BUserInfo{id=" + this.id + ", status=" + this.status + ", name='" + this.name + "', createTime=" + this.createTime + '}';
+    }
+}

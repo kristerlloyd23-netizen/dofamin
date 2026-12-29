@@ -1,0 +1,43 @@
+###### Class black.android.app.IAlarmManager (black.android.app.IAlarmManager)
+.class public interface abstract Lblack/android/app/IAlarmManager;
+.super Ljava/lang/Object;
+.source "IAlarmManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/android/app/IAlarmManager$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.IAlarmManager"
+.end annotation
+
+###### Class black.android.app.IAlarmManager.Stub (black.android.app.IAlarmManager$Stub)
+.class public interface abstract Lblack/android/app/IAlarmManager$Stub;
+.super Ljava/lang/Object;
+.source "IAlarmManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/android/app/IAlarmManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.IAlarmManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

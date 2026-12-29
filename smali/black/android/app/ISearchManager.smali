@@ -1,0 +1,43 @@
+###### Class black.android.app.ISearchManager (black.android.app.ISearchManager)
+.class public interface abstract Lblack/android/app/ISearchManager;
+.super Ljava/lang/Object;
+.source "ISearchManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/android/app/ISearchManager$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.ISearchManager"
+.end annotation
+
+###### Class black.android.app.ISearchManager.Stub (black.android.app.ISearchManager$Stub)
+.class public interface abstract Lblack/android/app/ISearchManager$Stub;
+.super Ljava/lang/Object;
+.source "ISearchManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/android/app/ISearchManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.ISearchManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

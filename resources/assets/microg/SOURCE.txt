@@ -1,0 +1,4 @@
+microG Services / Companion v0.3.18.252432
+Official source: https://github.com/microg/GmsCore/tree/v0.3.18.252432
+Official release: https://github.com/microg/GmsCore/releases/tag/v0.3.18.252432
+APKs are unmodified upstream release artifacts. Signer SHA-256: 9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165

@@ -1,0 +1,10 @@
+###### Class black.android.os.IUserManagerStubContext (black.android.os.IUserManagerStubContext)
+.class public interface abstract Lblack/android/os/IUserManagerStubContext;
+.super Ljava/lang/Object;
+.source "IUserManagerStubContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.os.IUserManager$Stub"
+.end annotation

@@ -1,0 +1,10 @@
+###### Class black.android.permission.IPermissionManagerStubContext (black.android.permission.IPermissionManagerStubContext)
+.class public interface abstract Lblack/android/permission/IPermissionManagerStubContext;
+.super Ljava/lang/Object;
+.source "IPermissionManagerStubContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.permission.IPermissionManager$Stub"
+.end annotation

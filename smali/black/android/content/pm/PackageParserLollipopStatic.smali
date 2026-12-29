@@ -1,0 +1,17 @@
+###### Class black.android.content.pm.PackageParserLollipopStatic (black.android.content.pm.PackageParserLollipopStatic)
+.class public interface abstract Lblack/android/content/pm/PackageParserLollipopStatic;
+.super Ljava/lang/Object;
+.source "PackageParserLollipopStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.content.pm.PackageParser"
+.end annotation
+
+
+# virtual methods
+.method public abstract _new()Landroid/content/pm/PackageParser;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BConstructorNotProcess;
+    .end annotation
+.end method

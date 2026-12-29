@@ -1,0 +1,10 @@
+###### Class black.android.content.pm.PackageInstallerSessionParamsMarshmallowStatic (black.android.content.pm.PackageInstallerSessionParamsMarshmallowStatic)
+.class public interface abstract Lblack/android/content/pm/PackageInstallerSessionParamsMarshmallowStatic;
+.super Ljava/lang/Object;
+.source "PackageInstallerSessionParamsMarshmallowStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.content.pm.PackageInstaller$SessionParams"
+.end annotation

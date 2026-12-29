@@ -1,0 +1,10 @@
+###### Class black.android.providers.SettingsNameValueCacheOreoStatic (black.android.providers.SettingsNameValueCacheOreoStatic)
+.class public interface abstract Lblack/android/providers/SettingsNameValueCacheOreoStatic;
+.super Ljava/lang/Object;
+.source "SettingsNameValueCacheOreoStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.provider.Settings$NameValueCache"
+.end annotation

@@ -1,0 +1,6 @@
+# Tool metadata folders
+.kilo/
+.kilocode/
+
+# Exceeds GitHub's 100 MB per-file limit
+resources/assets/microg/com.google.android.gms-252432036.apk

@@ -1,0 +1,43 @@
+###### Class black.android.os.IUserManager (black.android.os.IUserManager)
+.class public interface abstract Lblack/android/os/IUserManager;
+.super Ljava/lang/Object;
+.source "IUserManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/android/os/IUserManager$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.os.IUserManager"
+.end annotation
+
+###### Class black.android.os.IUserManager.Stub (black.android.os.IUserManager$Stub)
+.class public interface abstract Lblack/android/os/IUserManager$Stub;
+.super Ljava/lang/Object;
+.source "IUserManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/android/os/IUserManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.os.IUserManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

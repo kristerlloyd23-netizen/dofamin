@@ -1,0 +1,17 @@
+###### Class black.android.content.pm.PackageParserMarshmallowStatic (black.android.content.pm.PackageParserMarshmallowStatic)
+.class public interface abstract Lblack/android/content/pm/PackageParserMarshmallowStatic;
+.super Ljava/lang/Object;
+.source "PackageParserMarshmallowStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.content.pm.PackageParser"
+.end annotation
+
+
+# virtual methods
+.method public abstract _new()Landroid/content/pm/PackageParser;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BConstructorNotProcess;
+    .end annotation
+.end method

@@ -1,0 +1,43 @@
+###### Class black.android.app.IActivityTaskManager (black.android.app.IActivityTaskManager)
+.class public interface abstract Lblack/android/app/IActivityTaskManager;
+.super Ljava/lang/Object;
+.source "IActivityTaskManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/android/app/IActivityTaskManager$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.IActivityTaskManager"
+.end annotation
+
+###### Class black.android.app.IActivityTaskManager.Stub (black.android.app.IActivityTaskManager$Stub)
+.class public interface abstract Lblack/android/app/IActivityTaskManager$Stub;
+.super Ljava/lang/Object;
+.source "IActivityTaskManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/android/app/IActivityTaskManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.app.IActivityTaskManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

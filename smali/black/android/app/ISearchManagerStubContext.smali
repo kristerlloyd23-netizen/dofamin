@@ -1,0 +1,10 @@
+###### Class black.android.app.ISearchManagerStubContext (black.android.app.ISearchManagerStubContext)
+.class public interface abstract Lblack/android/app/ISearchManagerStubContext;
+.super Ljava/lang/Object;
+.source "ISearchManagerStubContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.app.ISearchManager$Stub"
+.end annotation

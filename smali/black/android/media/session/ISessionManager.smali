@@ -1,0 +1,43 @@
+###### Class black.android.media.session.ISessionManager (black.android.media.session.ISessionManager)
+.class public interface abstract Lblack/android/media/session/ISessionManager;
+.super Ljava/lang/Object;
+.source "ISessionManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lblack/android/media/session/ISessionManager$Stub;
+    }
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.media.session.ISessionManager"
+.end annotation
+
+###### Class black.android.media.session.ISessionManager.Stub (black.android.media.session.ISessionManager$Stub)
+.class public interface abstract Lblack/android/media/session/ISessionManager$Stub;
+.super Ljava/lang/Object;
+.source "ISessionManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lblack/android/media/session/ISessionManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "Stub"
+.end annotation
+
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassName;
+    value = "android.media.session.ISessionManager$Stub"
+.end annotation
+
+
+# virtual methods
+.method public abstract asInterface(Landroid/os/IBinder;)Landroid/os/IInterface;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BStaticMethod;
+    .end annotation
+.end method

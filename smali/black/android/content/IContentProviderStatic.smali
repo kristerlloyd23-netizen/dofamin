@@ -1,0 +1,10 @@
+###### Class black.android.content.IContentProviderStatic (black.android.content.IContentProviderStatic)
+.class public interface abstract Lblack/android/content/IContentProviderStatic;
+.super Ljava/lang/Object;
+.source "IContentProviderStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.content.IContentProvider"
+.end annotation

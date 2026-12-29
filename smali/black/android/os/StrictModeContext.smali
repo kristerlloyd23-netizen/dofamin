@@ -1,0 +1,10 @@
+###### Class black.android.os.StrictModeContext (black.android.os.StrictModeContext)
+.class public interface abstract Lblack/android/os/StrictModeContext;
+.super Ljava/lang/Object;
+.source "StrictModeContext.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.os.StrictMode"
+.end annotation

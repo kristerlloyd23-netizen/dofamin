@@ -1,0 +1,10 @@
+###### Class black.android.os.BundleICSStatic (black.android.os.BundleICSStatic)
+.class public interface abstract Lblack/android/os/BundleICSStatic;
+.super Ljava/lang/Object;
+.source "BundleICSStatic.java"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.os.Bundle"
+.end annotation
